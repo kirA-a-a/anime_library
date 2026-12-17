@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:sch="rococo" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="rococo" targetNamespace="rococo">
+  <wsdl:types>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="rococo">
+
+    <!-- REQUEST TYPES -->
+    <!-- Аналог Java-классов аргументов (что метод принимает) -->
+    <!--
+      XSD шпаргалка по полям:
+      - type="xs:string" / xs:int  →  String / int
+      - без minOccurs/maxOccurs     →  по умолчанию minOccurs="1" maxOccurs="1" (обязательное поле)
+      - minOccurs="0"               →  поле опциональное (в Java = null)
+      - maxOccurs="unbounded"       →  список (в Java = List<T>)
+      - minOccurs="0" maxOccurs="unbounded" → List, может быть пустым
+    -->
+
+    <!-- java: class ArtistsRequest { String name; int page; int size; } -->
+    <xs:element name="artistsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- опционально: фильтр по имени, можно не передавать -->
+                <xs:element minOccurs="0" name="name" type="xs:string"/>
+                <!-- обязательно: номер страницы -->
+                <xs:element name="page" type="xs:int"/>
+                <!-- обязательно: размер страницы -->
+                <xs:element name="size" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class ArtistByIdRequest { String id; } -->
+    <xs:element name="artistByIdRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- обязательно: id художника -->
+                <xs:element name="id" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class CreateArtistRequest { ArtistJson artist; } -->
+    <xs:element name="createArtistRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- обязательно: тело = DTO ArtistJson -->
+                <xs:element name="artist" type="tns:artist"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class UpdateArtistRequest { ArtistJson artist; } -->
+    <xs:element name="updateArtistRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- обязательно: тело = DTO ArtistJson -->
+                <xs:element name="artist" type="tns:artist"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class CountriesRequest { String title; int page; int size; } -->
+    <xs:element name="countriesRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- опционально: фильтр по title -->
+                <xs:element minOccurs="0" name="title" type="xs:string"/>
+                <xs:element name="page" type="xs:int"/>
+                <xs:element name="size" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class CountryByIdRequest { String id; } -->
+    <xs:element name="countryByIdRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class CountryByNameRequest { String name; } -->
+    <xs:element name="countryByNameRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="name" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class MuseumsRequest { String title; int page; int size; } -->
+    <xs:element name="museumsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- опционально: фильтр по title -->
+                <xs:element minOccurs="0" name="title" type="xs:string"/>
+                <xs:element name="page" type="xs:int"/>
+                <xs:element name="size" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class MuseumByIdRequest { String id; } -->
+    <xs:element name="museumByIdRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class CreateMuseumRequest { MuseumJson museum; } -->
+    <xs:element name="createMuseumRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- обязательно: тело = DTO MuseumJson -->
+                <xs:element name="museum" type="tns:museum"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class UpdateMuseumRequest { MuseumJson museum; } -->
+    <xs:element name="updateMuseumRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- обязательно: тело = DTO MuseumJson -->
+                <xs:element name="museum" type="tns:museum"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- RESPONSE TYPES -->
+    <!-- Аналог Java-классов результата (что метод возвращает) -->
+
+    <!-- java: class ArtistsResponse { List<ArtistJson> artists; int totalCount; } -->
+    <xs:element name="artistsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- List<ArtistJson>: 0..N элементов (пустой список ок) -->
+                <xs:element maxOccurs="unbounded" minOccurs="0" name="artists" type="tns:artist"/>
+                <!-- обязательно: общее кол-во -->
+                <xs:element name="totalCount" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class ArtistResponse { ArtistJson artist; } -->
+    <xs:element name="artistResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- обязательно: один ArtistJson -->
+                <xs:element name="artist" type="tns:artist"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class CountriesResponse { List<CountryJson> countries; int totalCount; } -->
+    <xs:element name="countriesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- List<CountryJson>: 0..N -->
+                <xs:element maxOccurs="unbounded" minOccurs="0" name="countries" type="tns:country"/>
+                <xs:element name="totalCount" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class CountryResponse { CountryJson country; } -->
+    <xs:element name="countryResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="country" type="tns:country"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class MuseumsResponse { List<MuseumJson> museums; int totalCount; } -->
+    <xs:element name="museumsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- List<MuseumJson>: 0..N -->
+                <xs:element maxOccurs="unbounded" minOccurs="0" name="museums" type="tns:museum"/>
+                <xs:element name="totalCount" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- java: class MuseumResponse { MuseumJson museum; } -->
+    <xs:element name="museumResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="museum" type="tns:museum"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- CUSTOM TYPES (DTO) -->
+    <!-- Аналог Java record / DTO из io.student.rococo.model -->
+    <!-- type="tns:artist" = ссылка на complexType ниже (как тип поля в Java) -->
+
+    <!-- java: record ArtistJson(UUID id, String name, String biography, String photo) -->
+    <xs:complexType name="artist">
+        <xs:sequence>
+            <!-- id опционален для createArtistRequest (генерится сервером) -->
+            <xs:element minOccurs="0" name="id" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="biography" type="xs:string"/>
+            <xs:element name="photo" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- java: record CountryJson(UUID id, String name) -->
+    <xs:complexType name="country">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- java: record GeoJson(String city, CountryJson country) -->
+    <xs:complexType name="geo">
+        <xs:sequence>
+            <xs:element name="city" type="xs:string"/>
+            <!-- вложенный DTO: type="tns:country" = CountryJson -->
+            <xs:element name="country" type="tns:country"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- java: record MuseumJson(UUID id, String title, String description, String photo, GeoJson geo) -->
+    <xs:complexType name="museum">
+        <xs:sequence>
+            <!-- id опционален для createMuseumRequest (генерится сервером) -->
+            <xs:element minOccurs="0" name="id" type="xs:string"/>
+            <xs:element name="title" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="photo" type="xs:string"/>
+            <!-- вложенный DTO: type="tns:geo" = GeoJson -->
+            <xs:element name="geo" type="tns:geo"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="countryByIdRequest">
+    <wsdl:part element="tns:countryByIdRequest" name="countryByIdRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="countriesResponse">
+    <wsdl:part element="tns:countriesResponse" name="countriesResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="countriesRequest">
+    <wsdl:part element="tns:countriesRequest" name="countriesRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createMuseumRequest">
+    <wsdl:part element="tns:createMuseumRequest" name="createMuseumRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateMuseumRequest">
+    <wsdl:part element="tns:updateMuseumRequest" name="updateMuseumRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="countryResponse">
+    <wsdl:part element="tns:countryResponse" name="countryResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="museumResponse">
+    <wsdl:part element="tns:museumResponse" name="museumResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="museumByIdRequest">
+    <wsdl:part element="tns:museumByIdRequest" name="museumByIdRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="artistByIdRequest">
+    <wsdl:part element="tns:artistByIdRequest" name="artistByIdRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="artistResponse">
+    <wsdl:part element="tns:artistResponse" name="artistResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="museumsResponse">
+    <wsdl:part element="tns:museumsResponse" name="museumsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="museumsRequest">
+    <wsdl:part element="tns:museumsRequest" name="museumsRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createArtistRequest">
+    <wsdl:part element="tns:createArtistRequest" name="createArtistRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateArtistRequest">
+    <wsdl:part element="tns:updateArtistRequest" name="updateArtistRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="countryByNameRequest">
+    <wsdl:part element="tns:countryByNameRequest" name="countryByNameRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="artistsRequest">
+    <wsdl:part element="tns:artistsRequest" name="artistsRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="artistsResponse">
+    <wsdl:part element="tns:artistsResponse" name="artistsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="RococoPort">
+    <wsdl:operation name="countryById">
+      <wsdl:input message="tns:countryByIdRequest" name="countryByIdRequest">
+    </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="countries">
+      <wsdl:input message="tns:countriesRequest" name="countriesRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:countriesResponse" name="countriesResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createMuseum">
+      <wsdl:input message="tns:createMuseumRequest" name="createMuseumRequest">
+    </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="updateMuseum">
+      <wsdl:input message="tns:updateMuseumRequest" name="updateMuseumRequest">
+    </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="country">
+      <wsdl:output message="tns:countryResponse" name="countryResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="museum">
+      <wsdl:output message="tns:museumResponse" name="museumResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="museumById">
+      <wsdl:input message="tns:museumByIdRequest" name="museumByIdRequest">
+    </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="artistById">
+      <wsdl:input message="tns:artistByIdRequest" name="artistByIdRequest">
+    </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="artist">
+      <wsdl:output message="tns:artistResponse" name="artistResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="museums">
+      <wsdl:input message="tns:museumsRequest" name="museumsRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:museumsResponse" name="museumsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createArtist">
+      <wsdl:input message="tns:createArtistRequest" name="createArtistRequest">
+    </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="updateArtist">
+      <wsdl:input message="tns:updateArtistRequest" name="updateArtistRequest">
+    </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="countryByName">
+      <wsdl:input message="tns:countryByNameRequest" name="countryByNameRequest">
+    </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="artists">
+      <wsdl:input message="tns:artistsRequest" name="artistsRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:artistsResponse" name="artistsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="RococoPortSoap11" type="tns:RococoPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="countryById">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="countryByIdRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="countries">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="countriesRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="countriesResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createMuseum">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="createMuseumRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="updateMuseum">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="updateMuseumRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="country">
+      <soap:operation soapAction=""/>
+      <wsdl:output name="countryResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="museum">
+      <soap:operation soapAction=""/>
+      <wsdl:output name="museumResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="museumById">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="museumByIdRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="artistById">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="artistByIdRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="artist">
+      <soap:operation soapAction=""/>
+      <wsdl:output name="artistResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="museums">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="museumsRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="museumsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createArtist">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="createArtistRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="updateArtist">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="updateArtistRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="countryByName">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="countryByNameRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="artists">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="artistsRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="artistsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="RococoPortService">
+    <wsdl:port binding="tns:RococoPortSoap11" name="RococoPortSoap11">
+      <soap:address location="http://127.0.0.1:8080/ws"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
